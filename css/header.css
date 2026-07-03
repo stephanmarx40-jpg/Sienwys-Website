@@ -1,0 +1,145 @@
+/* =========================================
+   HEADER
+========================================= */
+
+.header{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    z-index:1000;
+
+    background:rgba(0,0,0,0.85);
+
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+/* =========================================
+   NAV CONTAINER
+========================================= */
+
+.nav-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    height:100px;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+}
+
+.logo img{
+
+    height: 250px;;
+
+    width: auto;
+
+    object-fit:cover;
+
+    transition:transform 0.3s ease;
+}
+
+.logo img:hover{
+
+    transform:scale(1.05);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar ul{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:40px;
+}
+
+.navbar a{
+
+    color:white;
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+    position:relative;
+}
+
+.navbar a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary-color);
+
+    transition:var(--transition);
+}
+
+.navbar a:hover::after,
+.navbar a.active::after{
+
+    width:100%;
+}
+
+.navbar a:hover,
+.navbar a.active{
+
+    color:var(--primary-color);
+}
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.menu-toggle{
+
+    display:none;
+
+    font-size:1.8rem;
+
+    cursor:pointer;
+
+    color:white;
+}
+/* =========================================
+   SCROLLED HEADER
+========================================= */
+
+.header.scrolled{
+
+    background:rgba(0,0,0,0.96);
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.4);
+}

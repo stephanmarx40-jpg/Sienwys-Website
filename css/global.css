@@ -1,0 +1,511 @@
+/* =========================================
+   ROOT VARIABLES
+========================================= */
+
+:root{
+
+    --primary-color:#ff7b00;
+    --primary-hover:#ff9500;
+
+    --dark-bg:#0f0f0f;
+    --secondary-bg:#181818;
+    --card-bg:#1f1f1f;
+
+    --text-light:#ffffff;
+    --text-gray:#bdbdbd;
+
+    --border-color:#2a2a2a;
+
+    --transition:0.3s ease;
+
+    --container-width:1200px;
+
+    --shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* =========================================
+   HTML
+========================================= */
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body{
+
+    font-family:'Roboto',sans-serif;
+
+    background:var(--dark-bg);
+
+    color:var(--text-light);
+
+    line-height:1.7;
+
+    overflow-x:hidden;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,h2,h3,h4,h5,h6{
+
+    font-family:'Oswald',sans-serif;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+    color:white;
+}
+
+p{
+
+    color:var(--text-gray);
+
+    font-size:1rem;
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+}
+
+ul{
+
+    list-style:none;
+}
+
+img{
+
+    width:100%;
+
+    display:block;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container{
+
+    width:90%;
+
+    max-width:var(--container-width);
+
+    margin:auto;
+}
+
+/* =========================================
+   SECTION SPACING
+========================================= */
+
+.section{
+
+    padding:120px 0;
+
+    position:relative;
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.section-header{
+
+    text-align:center;
+
+    margin-bottom:70px;
+}
+
+.section-subtitle{
+
+    color:var(--primary-color);
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+    font-size:0.95rem;
+}
+
+.section-header h2{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+}
+
+.section-description{
+
+    max-width:750px;
+
+    margin:auto;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:15px 35px;
+
+    border-radius:5px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:all 0.3s ease;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* PRIMARY */
+
+.primary-btn{
+
+    background:var(--primary-color);
+
+    color:white;
+
+    border:none;
+}
+
+.primary-btn:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--shadow);
+}
+
+/* SECONDARY */
+
+.secondary-btn{
+
+    border:2px solid white;
+
+    color:white;
+
+    background:transparent;
+}
+
+.secondary-btn:hover{
+
+    background:white;
+
+    color:black;
+}
+
+/* =========================================
+   PAGE HERO
+========================================= */
+
+.page-hero{
+
+    position:relative;
+
+    height:60vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    overflow:hidden;
+}
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,0.7);
+
+    z-index:1;
+}
+
+.page-hero-content{
+
+    position:relative;
+
+    z-index:2;
+}
+
+.page-hero-content h1{
+
+    font-size:5rem;
+
+    margin-bottom:20px;
+}
+
+.page-hero-content p{
+
+    max-width:700px;
+
+    margin:auto;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.service-card,
+.project-card,
+.why-card,
+.process-card,
+.mission-card,
+.faq-card,
+.stat-card{
+
+    transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.service-card:hover,
+.project-card:hover,
+.why-card:hover,
+.process-card:hover,
+.mission-card:hover,
+.faq-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--shadow);
+}
+
+/* =========================================
+   IMAGE HOVER EFFECT
+========================================= */
+
+.project-image,
+.service-image{
+
+    overflow:hidden;
+}
+
+.project-image img,
+.service-image img{
+
+    transition:transform 0.5s ease;
+}
+
+.project-card:hover img,
+.service-card:hover img{
+
+    transform:scale(1.08);
+}
+
+/* =========================================
+   WHATSAPP BUTTON
+========================================= */
+
+.whatsapp-button{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:2rem;
+
+    z-index:999;
+
+    transition:all 0.3s ease;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.3);
+}
+
+.whatsapp-button:hover{
+
+    transform:scale(1.1);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary-color);
+
+    border-radius:20px;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection{
+
+    background:var(--primary-color);
+
+    color:white;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+input,
+textarea,
+button{
+
+    font-family:inherit;
+}
+
+/* =========================================
+   RIPPLE EFFECT
+========================================= */
+
+.ripple{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    transform:scale(0);
+
+    animation:ripple-animation 0.6s linear;
+
+    background:rgba(255,255,255,0.4);
+
+    pointer-events:none;
+}
+
+@keyframes ripple-animation{
+
+    to{
+
+        transform:scale(4);
+
+        opacity:0;
+    }
+}
+
+/* =========================================
+   SCROLL PROGRESS BAR
+========================================= */
+
+.scroll-progress{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:0%;
+
+    height:4px;
+
+    background:var(--primary-color);
+
+    z-index:99999;
+}
+
+/* =========================================
+   HEADER TRANSITIONS
+========================================= */
+
+.header{
+
+    transition:
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* =========================================
+   FADE-IN ANIMATION
+========================================= */
+
+.fade-in{
+
+    animation:fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+    }
+}

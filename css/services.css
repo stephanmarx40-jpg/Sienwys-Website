@@ -1,0 +1,220 @@
+/* =========================================
+   SERVICES HERO
+========================================= */
+
+.services-hero{
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    url("../assets/images/services-bg.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+}
+
+/* =========================================
+   SERVICES GRID
+========================================= */
+
+.services-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:40px;
+}
+
+.service-card{
+
+    background:var(--card-bg);
+
+    overflow:hidden;
+
+    border-radius:10px;
+
+    border:1px solid var(--border-color);
+
+    transition:var(--transition);
+}
+
+.service-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary-color);
+}
+
+.service-image{
+
+    overflow:hidden;
+}
+
+.service-image img{
+
+    height:250px;
+
+    object-fit:cover;
+
+    transition:var(--transition);
+}
+
+.service-card:hover .service-image img{
+
+    transform:scale(1.1);
+}
+
+.service-content{
+
+    padding:35px;
+}
+
+.service-icon{
+
+    width:70px;
+
+    height:70px;
+
+    background:rgba(255,123,0,0.1);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    margin-bottom:25px;
+}
+
+.service-icon i{
+
+    color:var(--primary-color);
+
+    font-size:1.8rem;
+}
+
+.service-content h3{
+
+    margin-bottom:20px;
+
+    font-size:2rem;
+}
+
+.service-content p{
+
+    margin-bottom:25px;
+}
+
+.service-content ul li{
+
+    margin-bottom:12px;
+
+    color:var(--text-gray);
+
+    position:relative;
+
+    padding-left:25px;
+}
+
+.service-content ul li::before{
+
+    content:"✓";
+
+    position:absolute;
+
+    left:0;
+
+    color:var(--primary-color);
+}
+
+/* =========================================
+   PROCESS SECTION
+========================================= */
+
+.process-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.process-card{
+
+    background:var(--card-bg);
+
+    padding:50px 40px;
+
+    text-align:center;
+
+    border:1px solid var(--border-color);
+
+    transition:var(--transition);
+}
+
+.process-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary-color);
+}
+
+.process-card span{
+
+    display:inline-block;
+
+    width:70px;
+
+    height:70px;
+
+    line-height:70px;
+
+    border-radius:50%;
+
+    background:var(--primary-color);
+
+    font-size:1.5rem;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+}
+
+.process-card h3{
+
+    margin-bottom:20px;
+}
+
+/* =========================================
+   CTA
+========================================= */
+
+.services-cta{
+
+    background:var(--secondary-bg);
+
+    padding:120px 0;
+
+    text-align:center;
+}
+
+.services-cta h2{
+
+    font-size:3.5rem;
+
+    margin-bottom:25px;
+}
+
+.services-cta p{
+
+    margin-bottom:40px;
+}

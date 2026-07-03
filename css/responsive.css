@@ -1,0 +1,144 @@
+@media(max-width:992px){
+
+    .about-grid,
+    .company-grid,
+    .experience-grid,
+    .contact-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+
+        font-size:4rem;
+    }
+
+    .page-hero-content h1{
+
+        font-size:4rem;
+    }
+
+    .whatsapp-cta-content{
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+}
+
+@media(max-width:768px){
+
+    .logo img{
+
+        height:55px;
+    }
+
+}
+
+    .section{
+
+        padding:90px 0;
+    }
+
+    /* ================= NAVIGATION ================= */
+
+    .menu-toggle{
+
+        display:block;
+    }
+
+    .navbar{
+
+        position:absolute;
+
+        top:90px;
+
+        left:0;
+
+        width:100%;
+
+        background:#0f0f0f;
+
+        display:none;
+
+        padding:30px 0;
+    }
+
+    .navbar.active{
+
+        display:block;
+    }
+
+    .navbar ul{
+
+        flex-direction:column;
+
+        text-align:center;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero h1{
+
+        font-size:3rem;
+    }
+
+    .page-hero-content h1{
+
+        font-size:3rem;
+    }
+
+    .cta-container h2,
+    .about-cta h2,
+    .services-cta h2{
+
+        font-size:2.5rem;
+    }
+
+    .projects-grid{
+
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:576px){
+
+    .hero{
+
+        text-align:center;
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+    }
+
+    .section-header h2{
+
+        font-size:2.2rem;
+    }
+
+    .service-card,
+    .process-card,
+    .mission-card,
+    .why-card,
+    .faq-card{
+
+        padding:35px 25px;
+    }
+
+    .contact-form-container{
+
+        padding:30px 20px;
+    }
+
+    .page-hero{
+
+        height:50vh;
+    }
+
+    .page-hero-content h1{
+
+        font-size:2.5rem;
+    }
+}

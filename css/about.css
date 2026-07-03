@@ -1,0 +1,182 @@
+/* =========================================
+   ABOUT HERO
+========================================= */
+
+.about-hero{
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    url("../assets/images/about-bg.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+}
+
+/* =========================================
+   COMPANY INTRO
+========================================= */
+
+.company-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+}
+
+.company-image img{
+
+    border-radius:10px;
+}
+
+.company-content h2{
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+}
+
+.company-content p{
+
+    margin-bottom:20px;
+}
+
+/* =========================================
+   MISSION SECTION
+========================================= */
+
+.mission-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:30px;
+}
+
+.mission-card{
+
+    background:var(--card-bg);
+
+    padding:45px 35px;
+
+    text-align:center;
+
+    border:1px solid var(--border-color);
+
+    transition:var(--transition);
+}
+
+.mission-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:var(--primary-color);
+}
+
+.mission-icon{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto auto 25px;
+
+    background:rgba(255,123,0,0.1);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.mission-icon i{
+
+    font-size:2rem;
+
+    color:var(--primary-color);
+}
+
+/* =========================================
+   EXPERIENCE
+========================================= */
+
+.experience-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+}
+
+.experience-image img{
+
+    border-radius:10px;
+}
+
+.experience-content h2{
+
+    font-size:3rem;
+
+    margin-bottom:25px;
+}
+
+.experience-list{
+
+    margin-top:30px;
+}
+
+.experience-list li{
+
+    margin-bottom:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.experience-list i{
+
+    color:var(--primary-color);
+}
+
+/* =========================================
+   CTA
+========================================= */
+
+.about-cta{
+
+    background:var(--secondary-bg);
+
+    padding:120px 0;
+
+    text-align:center;
+}
+
+.about-cta h2{
+
+    font-size:4rem;
+
+    margin-bottom:25px;
+}
+
+.about-cta p{
+
+    margin-bottom:40px;
+}
