@@ -1,0 +1,331 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  COMPLETED
+  ARCHIVED
+}
+
+enum EnquiryType {
+  GENERAL
+  QUOTE
+  SERVICE
+  PROJECT
+  PRINT
+}
+
+model User {
+  id               String                 @id @default(cuid())
+  name             String
+  email            String                 @unique
+  passwordHash     String
+  role             UserRole               @default(ADMIN)
+  lastLoginAt      DateTime?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  changedHistories EnquiryStatusHistory[]
+  uploadedMedia    MediaAsset[]
+}
+
+model Service {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  summary         String
+  description     String
+  heroImage       String
+  videoUrl        String?
+  benefits        String[]
+  process         String[]
+  status          ContentStatus  @default(DRAFT)
+  featured        Boolean        @default(false)
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+  images          ServiceImage[]
+  relatedProjects Project[]      @relation("ProjectServices")
+  enquiries       Enquiry[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model ServiceImage {
+  id        String  @id @default(cuid())
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  mediaId   String?
+  url       String
+  alt       String
+  caption   String?
+  order     Int     @default(0)
+}
+
+model Project {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  clientName      String
+  industry        String
+  location        String
+  projectDate     DateTime
+  summary         String
+  description     String
+  coverImage      String
+  challenges      String
+  approach        String
+  results         String
+  behindScenes    String?
+  status          ContentStatus  @default(DRAFT)
+  featured        Boolean        @default(false)
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+  categories      Category[]     @relation("ProjectCategories")
+  tags            Tag[]          @relation("ProjectTags")
+  services        Service[]      @relation("ProjectServices")
+  images          ProjectImage[]
+  videos          ProjectVideo[]
+  enquiries       Enquiry[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaId   String?
+  url       String
+  alt       String
+  caption   String?
+  order     Int     @default(0)
+}
+
+model ProjectVideo {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  provider  String
+  url       String
+  thumbnail String?
+  order     Int     @default(0)
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  visible  Boolean   @default(true)
+  projects Project[] @relation("ProjectCategories")
+}
+
+model Tag {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  projects Project[] @relation("ProjectTags")
+}
+
+model PrintProduct {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  description     String
+  previewImage    String
+  category        String
+  orientation     String
+  location        String?
+  printType       String
+  frameOptions    String[]
+  canvasOptions   String[]
+  acrylicOptions  String[]
+  startingPrice   Decimal?
+  priceOnRequest  Boolean       @default(false)
+  availability    String        @default("Available")
+  status          ContentStatus @default(DRAFT)
+  featured        Boolean       @default(false)
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+  images          PrintImage[]
+  sizes           PrintSize[]
+  enquiries       Enquiry[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model PrintImage {
+  id      String       @id @default(cuid())
+  printId String
+  print   PrintProduct @relation(fields: [printId], references: [id], onDelete: Cascade)
+  mediaId String?
+  url     String
+  alt     String
+  caption String?
+  order   Int          @default(0)
+}
+
+model PrintSize {
+  id        String       @id @default(cuid())
+  printId   String
+  print     PrintProduct @relation(fields: [printId], references: [id], onDelete: Cascade)
+  label     String
+  price     Decimal?
+  available Boolean      @default(true)
+}
+
+model Testimonial {
+  id             String   @id @default(cuid())
+  clientName     String
+  clientCompany  String
+  clientPosition String?
+  quote          String
+  image          String?
+  order          Int      @default(0)
+  visible        Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  website   String?
+  logoUrl   String
+  order     Int      @default(0)
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Enquiry {
+  id              String                 @id @default(cuid())
+  fullName        String
+  companyName     String?
+  email           String
+  phone           String?
+  requiredService String
+  projectLocation String?
+  preferredDate   DateTime?
+  estimatedBudget String?
+  description     String
+  deliverables    String?
+  consent         Boolean
+  enquiryStatus   EnquiryStatus          @default(NEW)
+  enquiryType     EnquiryType            @default(QUOTE)
+  internalNotes   String?
+  source          String                 @default("quote")
+  sourcePage      String?
+  relatedTitle    String?
+  serviceId       String?
+  service         Service?               @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  projectId       String?
+  project         Project?               @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  printId         String?
+  print           PrintProduct?          @relation(fields: [printId], references: [id], onDelete: SetNull)
+  attachments     EnquiryAttachment[]
+  history         EnquiryStatusHistory[]
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+}
+
+model EnquiryAttachment {
+  id          String  @id @default(cuid())
+  enquiryId   String
+  enquiry     Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  filename    String
+  storedName  String?
+  url         String?
+  privatePath String?
+  mimeType    String
+  size        Int
+}
+
+model EnquiryStatusHistory {
+  id                     String         @id @default(cuid())
+  enquiryId              String
+  enquiry                Enquiry        @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  previousStatus         EnquiryStatus?
+  newStatus              EnquiryStatus
+  status                 EnquiryStatus?
+  changedById            String?
+  changedBy              User?          @relation(fields: [changedById], references: [id], onDelete: SetNull)
+  changedByEmailSnapshot String?
+  note                   String?
+  createdAt              DateTime       @default(now())
+
+  @@index([enquiryId, createdAt])
+}
+
+model MediaAsset {
+  id               String       @id @default(cuid())
+  filename         String
+  originalFilename String?
+  storedFilename   String?
+  title            String?
+  caption          String?
+  url              String       @unique
+  mimeType         String
+  size             Int
+  width            Int?
+  height           Int?
+  alt              String?
+  uploadedById     String?
+  uploadedBy       User?        @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  usages           MediaUsage[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model MediaUsage {
+  id         String     @id @default(cuid())
+  mediaId    String
+  media      MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  entityType String
+  entityId   String
+  field      String
+  createdAt  DateTime   @default(now())
+
+  @@unique([mediaId, entityType, entityId, field])
+  @@index([entityType, entityId])
+}
+
+model SlugRedirect {
+  id         String   @id @default(cuid())
+  entityType String
+  entityId   String
+  oldSlug    String
+  newSlug    String
+  createdAt  DateTime @default(now())
+
+  @@unique([entityType, oldSlug])
+  @@index([entityType, oldSlug])
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
